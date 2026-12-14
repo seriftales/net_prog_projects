@@ -16,7 +16,7 @@ pip install -r requirements.txt
 
 **1.dns/** 
 
-Root sunucudan başlayarak iteratif alan adı çözümleyen (hosts ve TTL önbellek destekli) DNS resolver.
+Root sunucudan başlayarak iteratif alan adı çözümleyen DNS resolver.
 
 Çalıştırma: 
 
