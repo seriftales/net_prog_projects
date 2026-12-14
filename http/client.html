@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Sayı Tahmin Oyunu</title>
+
+<h2>Sayı Tahmin Oyunu</h2>
+Adın: <input id="isim" maxlength="20">
+Sunucu adresi: <input id="adres" value="localhost:5000">
+<button onclick="baglan()">Bağlan</button>
+
+<form id="form">
+  <input id="tahmin" maxlength="4" placeholder="örn: 1234" autocomplete="off">
+  <button>Tahmin Et</button>
+</form>
+<pre id="ekran"></pre>
+
+<script>
+let ws;
+
+// Ekrana bir satır yazar
+function yaz(mesaj) {
+  ekran.textContent += mesaj + "\n";
+}
+
+// Sunucuya WebSocket bağlantısı açar
+function baglan() {
+  if (ws && ws.readyState <= 1) return;   // zaten bağlı
+  const ad = isim.value.trim();
+  if (!ad) return yaz("Önce adını yaz!");
+  const a = adres.value.trim();
+  ws = new WebSocket(a.includes("://") ? a : "ws://" + a);
+  ws.onopen = () => ws.send(ad);          // ilk mesaj olarak adını gönder
+  ws.onmessage = (olay) => yaz(olay.data);
+  ws.onclose = () => yaz("Bağlantı kapandı.");
+}
+
+// Tahmini sunucuya gönderir
+form.onsubmit = (olay) => {
+  olay.preventDefault();                  // sayfa yenilenmesin
+  if (!ws || ws.readyState !== 1) return yaz("Önce bağlan!");
+  yaz("Senin tahminin: " + tahmin.value);
+  ws.send(tahmin.value);
+  tahmin.value = "";
+};
+</script>

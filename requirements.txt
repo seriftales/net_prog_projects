@@ -1,0 +1,11 @@
+# HTTP 
+websockets>=13.0
+
+# DNS
+dnspython
+
+# Mail -> Ekstra bagımlılık içermiyor 
+
+# Socket -> Ekstra bagımlılık içermiyor 
+
+# FTP -> Ekstra bagımlılık içermiyor
